@@ -1,8 +1,14 @@
 # Install and Test Cursor++ on Windows
 
-Cursor++ (CCursor) lets the Cursor desktop editor use your own model provider. This is called **Bring Your Own Key**, or **BYOK**. The installer modifies your local Cursor files and takes backups. Cursor updates can affect compatibility, so check your build before installation and run a real chat afterward. [Cursor++ project](https://github.com/CometixSpace/CCursor)
+Cursor++ (CCursor) lets the Cursor desktop editor use your own model provider. This is called **Bring Your Own Key**, or **BYOK**. The installer modifies your local Cursor files and takes backups. Cursor updates can affect compatibility, so check your build before installation and run a real chat afterward.
 
-Downloading the project gives you the source files. Start by checking what is already installed. Use the published package if Cursor++ needs installation, then set up your own provider if needed. You can follow the steps below or hand this file to an [AI assistant with access to your Windows PC](#install-with-an-ai-assistant).
+## Start with Cursor++ Setup
+
+1. Download `CCursor-Setup-x64.exe` or `CCursor-Setup-arm64.exe` for your PC. [Setup releases](https://github.com/borma425/CCursor/releases/latest)
+2. Open the executable and let Setup scan your PC. If components are missing, save your work, close Cursor, and choose **Install missing components**. Setup fetches its Cursor++ package from npm automatically.
+3. Choose **Open Cursor** after Setup finishes. [Add a model provider](#3-add-a-model-provider) and [check the connection](#4-check-the-connection).
+
+Use sections 1 and 2 for a manual setup in PowerShell. You can also hand this guide to an [AI assistant with access to your Windows PC](#install-with-an-ai-assistant).
 
 To share the instructions, send this Markdown file and the [Setup release link](https://github.com/borma425/CCursor/releases/latest). Keep your installed editor profile, provider configuration, and API keys private.
 
@@ -27,29 +33,29 @@ Use this section when Cursor++ needs to be installed. Save your work and close a
 npx.cmd "@cometix/ccursor@0.0.17" check
 ```
 
-On the first run, npm may ask to download the package. Confirm that it lists `@cometix/ccursor@0.0.17`. Check that the printed `Cursor:` path points to the installation you want to use. Continue when you see `All patch targets matchable`. If a required patch target is missing, stop at the check and look up the exact Cursor version and message in the project's issue tracker. [Installer check](https://github.com/CometixSpace/CCursor/blob/main/installer/src/check.js) · [Issue tracker](https://github.com/CometixSpace/CCursor/issues)
+On the first run, npm may ask to download the package. Confirm that it lists `@cometix/ccursor@0.0.17`. Check that the printed `Cursor:` path points to the installation you want to use. Continue when you see `All patch targets matchable`. If a required patch target is missing, stop at the check and report the exact Cursor version and error. [Report a Setup issue](https://github.com/borma425/CCursor/issues)
 
 ```powershell
 npx.cmd "@cometix/ccursor@0.0.17" install
 npx.cmd "@cometix/ccursor@0.0.17" status
 ```
 
-Look for `Installation complete!` and `Extension installed`, plus the applicable renderer and Agent Host checks in the status output. Reopen Cursor from the Start menu. Open the **Cursor++** panel from the sidebar. [Installer status](https://github.com/CometixSpace/CCursor/blob/main/installer/src/status.js)
+Look for `Installation complete!` and `Extension installed`, plus the applicable renderer and Agent Host checks in the status output. Reopen Cursor from the Start menu. Open the **Cursor++** panel from the sidebar.
 
 ## 3. Add a model provider
 
-Get the API URL and your own key from the provider you want to use. Treat `%USERPROFILE%\.ccursor\providers.json` as private because it contains the key. [Provider configuration](https://github.com/CometixSpace/CCursor/blob/main/README.md#configuration)
+Get the API URL and your own key from the provider you want to use. Treat `%USERPROFILE%\.ccursor\providers.json` as private because it contains the key.
 
 If the panel already has a provider and model you want to use, go straight to [Check the connection](#4-check-the-connection).
 
 1. Download and open `CCursor-Setup-x64.exe` or `CCursor-Setup-arm64.exe` from [Releases](https://github.com/borma425/CCursor/releases/latest), depending on your PC. Select **Gateways → Add gateway**, then choose **OpenAI**, **Anthropic**, **Google**, **Azure OpenAI**, or **AWS Bedrock**. Use **Auto-detect** for another compatible gateway. Enter a name, your provider's URL, and your own key. Select **Save & refresh**.
 2. If the app opens **Advanced settings**, choose **Responses** or **Chat Completions** as specified by your provider, then select **Save & refresh** again. For Azure OpenAI, enter the v1 resource URL and the deployment name. For AWS Bedrock, use a Mantle URL and a Bedrock API key. [Azure OpenAI v1](https://learn.microsoft.com/en-us/azure/foundry/openai/api-version-lifecycle) · [Bedrock Mantle](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-chat-completions.html)
-3. To configure a provider through the Cursor++ sidebar instead, use its fetch-models control and choose a chat model by its exact API model ID. Enter a display name and set the context and output limits using the provider's documentation. [Cursor++ model configuration](https://github.com/CometixSpace/CCursor/blob/main/Cursor%2B%2B/src/ui/components/model-card.tsx)
+3. To configure a provider through the Cursor++ sidebar, use its fetch-models control and choose a chat model by its exact API model ID. Enter a display name and set the context and output limits using the provider's documentation.
 4. In Cursor++, click **Enable BYOK**. Open a new chat and choose a model. The chat test below verifies that the key works for model requests and that the selected API type is correct.
 
 ## 4. Check the connection
 
-1. With Cursor open, run the health check below. If you changed the port, replace `39831` with the port shown in Cursor++. A response with `ok` set to `True` confirms the local server is responding. [Cursor++ server defaults](https://github.com/CometixSpace/CCursor/blob/main/Cursor%2B%2B/src/server/data/defaults.ts)
+1. With Cursor open, run the health check below. If you changed the port, replace `39831` with the port shown in Cursor++. A response with `ok` set to `True` confirms the local server is responding.
 
    ```powershell
    Invoke-RestMethod -Uri 'http://127.0.0.1:39831/health'
@@ -113,7 +119,7 @@ Use the attached Windows Installation Guide to install and verify Cursor++ on my
 
 ### Read-only inventory
 
-Run this in PowerShell before running `npx.cmd` with a package name. That gives the assistant a chance to reuse a working installation before npm downloads an installer. An extension manifest or backup is evidence of a previous installation attempt. Use the panel and chat check to verify that it works. [Installer path detection](https://github.com/CometixSpace/CCursor/blob/main/installer/src/detect.js)
+Run this in PowerShell before running `npx.cmd` with a package name. That gives the assistant a chance to reuse a working installation before npm downloads an installer. An extension manifest or backup is evidence of a previous installation attempt. Use the panel and chat check to verify that it works.
 
 ```powershell
 Get-Command -Name node.exe, npx.cmd, cursor -ErrorAction SilentlyContinue |
@@ -157,9 +163,9 @@ foreach ($root in ($cursorRoots | Select-Object -Unique)) {
 | Symptom | What to check |
 |---|---|
 | PowerShell cannot find `node` or `npx.cmd` | Close and reopen PowerShell after installing Node.js. Run the two version checks again. |
-| The installer cannot find Cursor | Confirm Cursor is installed for your user. For a custom installation, point PowerShell to its `resources\app` directory with `$env:CCURSOR_CURSOR_ROOT = 'D:\Apps\Cursor\resources\app'`, replacing the example path. Run `check` again in the same window. [Installer path detection](https://github.com/CometixSpace/CCursor/blob/main/installer/src/detect.js) |
-| Sign-in finishes in the browser but Cursor still asks you to sign in | In Cursor++, choose **Switch to Official** to turn BYOK off. Restart Cursor and start a new sign-in from the editor. Enable BYOK after the account appears. [Cursor++ troubleshooting](https://github.com/CometixSpace/CCursor/blob/main/README.md#troubleshooting) |
-| The model is visible but chat says `Reconnecting` or `Server error` | Open **Cursor Settings > Network > HTTP Compatibility Mode**, choose **HTTP/1.1**, fully close Cursor, and reopen it. Try the short chat again. This resolved the HTTP/2 failure in the Linux test. A separate report documents an Agent timeout on Windows with Cursor `3.30.8` and Cursor++ `0.0.17`. [Cursor network settings](https://cursor.com/help/troubleshooting/network) · [Windows timeout report](https://github.com/CometixSpace/CCursor/issues/42) |
+| The installer cannot find Cursor | Confirm Cursor is installed for your user. For a custom installation, point PowerShell to its `resources\app` directory with `$env:CCURSOR_CURSOR_ROOT = 'D:\Apps\Cursor\resources\app'`, replacing the example path. Run `check` again in the same window. |
+| Sign-in finishes in the browser but Cursor still asks you to sign in | In Cursor++, choose **Switch to Official** to turn BYOK off. Restart Cursor and start a new sign-in from the editor. Enable BYOK after the account appears. |
+| The model is visible but chat says `Reconnecting` or `Server error` | Open **Cursor Settings > Network > HTTP Compatibility Mode**, choose **HTTP/1.1**, fully close Cursor, and reopen it. Try the short chat again. This resolved the HTTP/2 failure in the Linux test. [Cursor network settings](https://cursor.com/help/troubleshooting/network) |
 | The model list is empty or requests return `401` | Fetch the model list again. Verify the Base URL, key, exact model ID, and model toggle in the Cursor++ panel. |
 | A short chat keeps summarizing its context | Check that the model has a positive **Context Token Limit**. A missing value caused repeated summarization in the Linux Debug test. A local budget of `64000` resolved it for the tested model. |
 
@@ -179,7 +185,7 @@ Create a stable GitHub release tagged `v1.1.0` and attach the three executables 
 
 ## Remove Cursor++
 
-Save your work and close Cursor. Use the same Cursor installation path you checked during setup. The uninstaller removes the extension and restores the application files from its backups. Provider settings remain in `%USERPROFILE%\.ccursor`. [Uninstaller source](https://github.com/CometixSpace/CCursor/blob/main/installer/src/uninstall.js)
+Save your work and close Cursor. Use the same Cursor installation path you checked during setup. The uninstaller removes the extension and restores the application files from its backups. Provider settings remain in `%USERPROFILE%\.ccursor`.
 
 ```powershell
 npx.cmd "@cometix/ccursor@0.0.17" uninstall

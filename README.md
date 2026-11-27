@@ -1,6 +1,6 @@
 # Cursor++ Setup
 
-A desktop installer and model gateway manager for [Cursor++](https://github.com/CometixSpace/CCursor). It detects existing Cursor and Node.js installations, checks compatibility, and imports model catalogs from providers you connect with your own API keys.
+A desktop installer and model gateway manager for Cursor++. It detects existing Cursor and Node.js installations, checks compatibility, and imports model catalogs from providers you connect with your own API keys.
 
 ## Download
 
@@ -13,6 +13,8 @@ Download the build for your computer from [Releases](https://github.com/borma425
 | Linux x64 | `CCursor-Setup-Linux-x64` |
 
 Keep the executable in a directory you can write to, such as Documents. On Linux, make it executable with `chmod +x CCursor-Setup-Linux-x64`. The Linux window uses system Python 3 with GObject, GTK 4, and WebKitGTK 6.0.
+
+Open Setup and let it scan your computer. If anything is missing, choose **Install missing components**. Setup retrieves Cursor and Node.js from their official download services and automatically fetches its pinned Cursor++ package from npm when needed.
 
 See the [Windows installation and testing guide](Windows-Installation-Guide.md) for the first install, provider setup, and troubleshooting. Enter your own provider key under **Gateways → Add gateway**.
 
