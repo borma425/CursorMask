@@ -1,0 +1,16 @@
+.env
+.env.*
+.ccursor/
+providers.json
+*.pem
+*.key
+*.log
+/Cursor/
+/profile/
+/extensions/
+/installer/
+/launch-cursor-plus-plus
+/Windows-Setup/release/
+/Windows-Setup/CCursor-Setup-*.exe
+/Windows-Setup/CCursor-Setup-Linux-x64
+/Windows-Setup/CCursor-Setup-Preview.png

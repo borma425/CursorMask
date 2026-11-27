@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Cursor++ Setup</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <script src="gateways.js" defer></script>
+  <script src="updates.js" defer></script>
+</head>
+<body>
+  <div class="setup">
+    <header class="bar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>CURSOR<span class="brand-plus">++</span></span><span id="setup-version" class="setup-version"></span></div>
+      <nav class="sections" aria-label="Setup sections">
+        <button id="show-setup" type="button" aria-controls="setup-panel" aria-pressed="true">Setup</button>
+        <button id="show-gateways" type="button" aria-controls="gateways-panel" aria-pressed="false">Gateways</button>
+      </nav>
+      <div class="header-tools">
+        <button id="project-website" class="website-link" type="button" aria-label="Open borminto.com in your browser">borminto.com</button>
+        <div id="platform" class="platform">LOCAL SETUP</div>
+      </div>
+    </header>
+    <p id="website-status" class="website-status" role="status" hidden></p>
+    <main class="workspace">
+      <section class="overview" aria-labelledby="heading">
+        <div class="overview-copy">
+          <h1 id="heading">CURSOR<span>++</span><br>SETUP</h1>
+          <p>Scan your PC and install only what’s missing.</p>
+        </div>
+        <div class="scanner" aria-hidden="true">
+          <div class="crosshair crosshair-x"></div><div class="crosshair crosshair-y"></div>
+          <div class="orbit orbit-outer"></div><div class="orbit orbit-middle"></div>
+          <div class="core"><span class="core-glyph"></span></div>
+          <span class="spark spark-a"></span><span class="spark spark-b"></span><span class="spark spark-c"></span>
+        </div>
+        <div class="system-status">
+          <span class="status-light" aria-hidden="true"></span>
+          <div><p id="summary" role="status">Checking this PC</p><p id="summary-detail">Reading local installations…</p></div>
+        </div>
+      </section>
+      <section id="setup-panel" class="diagnostics" aria-labelledby="diagnostics-title">
+        <div class="panel-top">
+          <div><h2 id="diagnostics-title">System diagnostics</h2><p id="update-status" class="update-status" role="status"></p></div>
+          <button id="update-action" class="button secondary update-button" type="button">Check for updates</button>
+        </div>
+        <div class="checks" aria-label="Installed components">
+          <div class="check-row">
+            <div class="check-icon cursor-icon" aria-hidden="true"><i></i></div>
+            <div><h3>Cursor</h3><p id="cursor-detail">Checking installation</p></div>
+            <span id="cursor-state" class="chip">Checking</span>
+          </div>
+          <div class="check-row">
+            <div class="check-icon node-icon" aria-hidden="true"><i></i></div>
+            <div><h3>Node.js</h3><p id="node-detail">Checking runtime</p></div>
+            <span id="node-state" class="chip">Checking</span>
+          </div>
+          <div class="check-row">
+            <div class="check-icon plus-icon" aria-hidden="true"><i></i></div>
+            <div><h3>Cursor++</h3><p id="extension-detail">Checking local extension</p></div>
+            <span id="extension-state" class="chip">Checking</span>
+          </div>
+        </div>
+        <div class="path">
+          <label for="install-path">Cursor installation folder</label>
+          <div class="path-box"><input type="text" id="install-path" spellcheck="false" autocomplete="off" list="known-installations" placeholder="Auto-detect installed copies"><datalist id="known-installations"></datalist></div>
+        </div>
+        <div class="activity">
+          <div class="activity-label"><span aria-hidden="true"></span><h3>Setup activity</h3></div>
+          <pre id="activity-log" tabindex="0" aria-label="Setup activity log">Waiting for the local scan…</pre>
+        </div>
+        <div class="actions">
+          <button id="scan" class="button secondary" type="button">Scan again</button>
+          <button id="primary" class="button primary" type="button" disabled>Checking<span aria-hidden="true"></span></button>
+        </div>
+      </section>
+      <section id="gateways-panel" class="diagnostics gateways" aria-labelledby="gateway-title" hidden>
+        <div class="panel-top">
+          <div><h2 id="gateway-title">API gateways</h2><p class="gateway-intro">Connect a provider with your own API key and import its models into Cursor++.</p></div>
+          <button id="new-gateway" class="button secondary" type="button">Add gateway</button>
+        </div>
+        <div id="gateway-feedback" role="status" class="gateway-feedback" hidden></div>
+        <form id="gateway-form" class="gateway-form" hidden>
+          <h3 id="gateway-form-title">Add gateway</h3>
+          <div class="gateway-fields">
+            <label>Provider<select name="provider"><option value="auto">Auto-detect</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="google">Google</option><option value="azure">Azure OpenAI</option><option value="bedrock">AWS Bedrock</option></select></label>
+            <label>Gateway name<input name="name" type="text" maxlength="128" placeholder="My provider" required></label>
+            <label>Base URL<input name="baseURL" type="url" maxlength="2048" placeholder="URL from your provider" required></label>
+            <label><span id="gateway-key-label">API key</span><input name="apiKey" type="password" maxlength="8192" autocomplete="new-password" spellcheck="false" required></label>
+            <label id="azure-deployment" hidden>Deployment name<input name="deployment" type="text" maxlength="255" placeholder="Name of your Azure deployment"></label>
+          </div>
+          <p id="provider-hint" class="gateway-hint" hidden></p>
+          <p id="gateway-key-hint" class="gateway-hint">The key is saved in your local Cursor++ settings.</p>
+          <details id="gateway-advanced" class="gateway-advanced">
+            <summary>Advanced settings</summary>
+            <div class="gateway-fields"><label>API format<select name="type"><option value="auto">Auto-detect</option><option value="openai-responses">Responses</option><option value="openai-chat">Chat Completions</option></select></label></div>
+          </details>
+          <div class="gateway-form-actions">
+            <button id="cancel-gateway" class="button secondary" type="button">Cancel</button>
+            <button id="save-gateway" class="button primary" type="submit">Save &amp; refresh</button>
+          </div>
+        </form>
+        <div id="gateway-list" class="gateway-list" aria-label="Saved gateways"></div>
+        <button id="reload-gateways" class="gateway-reload" type="button">Reload saved gateways</button>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
