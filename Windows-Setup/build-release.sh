@@ -14,7 +14,7 @@ fi
 cd -- "$(dirname -- "$0")"
 mkdir -p -- "$output"
 flags="-s -w -X main.setupVersion=$version -X main.updateRepository=$repository"
-GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="$flags" -o "$output/CCursor-Setup-Linux-x64" .
-GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-H=windowsgui $flags" -o "$output/CCursor-Setup-x64.exe" .
-GOOS=windows GOARCH=arm64 CGO_ENABLED=0 go build -trimpath -ldflags="-H=windowsgui $flags" -o "$output/CCursor-Setup-arm64.exe" .
-printf 'Built Cursor++ Setup %s for %s. Upload the three executables to release v%s.\n' "$version" "$repository" "$version"
+GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="$flags" -o "$output/CursorMask-Linux-x64" .
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-H=windowsgui $flags" -o "$output/CursorMask-x64.exe" .
+GOOS=windows GOARCH=arm64 CGO_ENABLED=0 go build -trimpath -ldflags="-H=windowsgui $flags" -o "$output/CursorMask-arm64.exe" .
+printf 'Built CursorMask %s for %s. Upload the three executables to release v%s.\n' "$version" "$repository" "$version"

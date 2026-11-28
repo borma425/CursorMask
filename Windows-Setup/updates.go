@@ -18,7 +18,7 @@ import (
 	"time"
 )
 
-var setupVersion = "1.1.3"
+var setupVersion = "1.1.4"
 var updateRepository string
 
 const maxSetupDownload = 100 << 20
@@ -95,11 +95,11 @@ func (release setupRelease) updateFor(current, repository, name string) (setupUp
 func setupAssetName(system, arch string) string {
 	switch {
 	case system == "linux" && arch == "amd64":
-		return "CCursor-Setup-Linux-x64"
+		return "CursorMask-Linux-x64"
 	case system == "windows" && arch == "amd64":
-		return "CCursor-Setup-x64.exe"
+		return "CursorMask-x64.exe"
 	case system == "windows" && arch == "arm64":
-		return "CCursor-Setup-arm64.exe"
+		return "CursorMask-arm64.exe"
 	}
 	return ""
 }
@@ -190,7 +190,7 @@ func installSetupUpdate(ctx context.Context, update setupUpdate) error {
 	}
 	stage, err := os.MkdirTemp(filepath.Dir(target), ".ccursor-update-")
 	if err != nil {
-		return errors.New("Move Cursor++ Setup to a folder you can write to, then try again.")
+		return errors.New("Move CursorMask to a folder you can write to, then try again.")
 	}
 	keepStage := false
 	defer func() {

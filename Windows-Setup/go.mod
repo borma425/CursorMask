@@ -1,3 +1,3 @@
-module ccursor-setup
+module cursormask
 
 go 1.22

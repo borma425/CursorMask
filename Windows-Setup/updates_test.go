@@ -22,7 +22,7 @@ func (transport releaseTransport) RoundTrip(req *http.Request) (*http.Response, 
 
 func TestSetupUpdateDiscoversVerifiedPlatformAsset(t *testing.T) {
 	const repository = "example/Setup"
-	const assetName = "CCursor-Setup-Linux-x64"
+	const assetName = "CursorMask-Linux-x64"
 	asset := setupReleaseAsset{Name: assetName, State: "uploaded", Digest: "sha256:" + strings.Repeat("a", 64), Size: 10 << 20}
 	client := &http.Client{Transport: releaseTransport(func(req *http.Request) (*http.Response, error) {
 		if req.Method != http.MethodGet || req.URL.String() != "https://api.github.com/repos/example/Setup/releases/latest" {
@@ -39,7 +39,7 @@ func TestSetupUpdateDiscoversVerifiedPlatformAsset(t *testing.T) {
 		{"newer", "1.9.0", assetName, true, false},
 		{"same", "1.11.0", assetName, false, false},
 		{"older", "1.12.0", assetName, false, false},
-		{"wrong platform", "1.9.0", "CCursor-Setup-arm64.exe", false, true},
+		{"wrong platform", "1.9.0", "CursorMask-arm64.exe", false, true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			got, err := checkSetupUpdate(context.Background(), client, repository, tc.current, tc.assetName)

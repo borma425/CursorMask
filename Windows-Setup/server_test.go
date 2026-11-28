@@ -78,7 +78,8 @@ func TestExistingInstallationOffersOpen(t *testing.T) {
 	request := httptest.NewRequest(http.MethodGet, "http://127.0.0.1:49100/session/", nil)
 	response := httptest.NewRecorder()
 	handler.ServeHTTP(response, request)
-	if response.Code != http.StatusOK || !strings.Contains(response.Body.String(), "System diagnostics") {
+	if response.Code != http.StatusOK || !strings.Contains(response.Body.String(), "<title>CursorMask</title>") ||
+		!strings.Contains(response.Body.String(), "System diagnostics") {
 		t.Fatal("shared desktop UI was not served")
 	}
 	request = httptest.NewRequest(http.MethodGet, "http://127.0.0.1:49100/session/api/state", nil)

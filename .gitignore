@@ -14,3 +14,5 @@ providers.json
 /Windows-Setup/CCursor-Setup-*.exe
 /Windows-Setup/CCursor-Setup-Linux-x64
 /Windows-Setup/CCursor-Setup-Preview.png
+/Windows-Setup/CursorMask-*.exe
+/Windows-Setup/CursorMask-Linux-x64

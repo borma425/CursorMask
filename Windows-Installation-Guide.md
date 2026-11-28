@@ -1,16 +1,16 @@
-# Install and Test Cursor++ on Windows
+# Install and Test CursorMask on Windows
 
 Cursor++ (CCursor) lets the Cursor desktop editor use your own model provider. This is called **Bring Your Own Key**, or **BYOK**. The installer modifies your local Cursor files and takes backups. Cursor updates can affect compatibility, so check your build before installation and run a real chat afterward.
 
-## Start with Cursor++ Setup
+## Start with CursorMask
 
-1. Download `CCursor-Setup-x64.exe` or `CCursor-Setup-arm64.exe` for your PC. [Setup releases](https://github.com/borma425/CCursor/releases/latest)
-2. Open the executable and let Setup scan your PC. If components are missing, save your work, close Cursor, and choose **Install missing components**. Setup fetches its Cursor++ package from npm automatically.
+1. Download `CursorMask-x64.exe` or `CursorMask-arm64.exe` for your PC. [Setup releases](https://github.com/borma425/CursorMask/releases/latest)
+2. Open CursorMask and let it scan your PC. If components are missing, save your work, close Cursor, and choose **Install missing components**. CursorMask fetches its Cursor++ package from npm automatically.
 3. Choose **Open Cursor** after Setup finishes. [Add a model provider](#3-add-a-model-provider) and [check the connection](#4-check-the-connection).
 
 Use sections 1 and 2 for a manual setup in PowerShell. You can also hand this guide to an [AI assistant with access to your Windows PC](#install-with-an-ai-assistant).
 
-To share the instructions, send this Markdown file and the [Setup release link](https://github.com/borma425/CCursor/releases/latest). Keep your installed editor profile, provider configuration, and API keys private.
+To share the instructions, send this Markdown file and the [Setup release link](https://github.com/borma425/CursorMask/releases/latest). Keep your installed editor profile, provider configuration, and API keys private.
 
 ## 1. Prepare Windows
 
@@ -33,7 +33,7 @@ Use this section when Cursor++ needs to be installed. Save your work and close a
 npx.cmd "@cometix/ccursor@0.0.17" check
 ```
 
-On the first run, npm may ask to download the package. Confirm that it lists `@cometix/ccursor@0.0.17`. Check that the printed `Cursor:` path points to the installation you want to use. Continue when you see `All patch targets matchable`. If a required patch target is missing, stop at the check and report the exact Cursor version and error. [Report a Setup issue](https://github.com/borma425/CCursor/issues)
+On the first run, npm may ask to download the package. Confirm that it lists `@cometix/ccursor@0.0.17`. Check that the printed `Cursor:` path points to the installation you want to use. Continue when you see `All patch targets matchable`. If a required patch target is missing, stop at the check and report the exact Cursor version and error. [Report a Setup issue](https://github.com/borma425/CursorMask/issues)
 
 ```powershell
 npx.cmd "@cometix/ccursor@0.0.17" install
@@ -48,7 +48,7 @@ Get the API URL and your own key from the provider you want to use. Treat `%USER
 
 If the panel already has a provider and model you want to use, go straight to [Check the connection](#4-check-the-connection).
 
-1. Download and open `CCursor-Setup-x64.exe` or `CCursor-Setup-arm64.exe` from [Releases](https://github.com/borma425/CCursor/releases/latest), depending on your PC. Select **Gateways → Add gateway**, then choose **OpenAI**, **Anthropic**, **Google**, **Azure OpenAI**, or **AWS Bedrock**. Use **Auto-detect** for another compatible gateway. Enter a name, your provider's URL, and your own key. Select **Save & refresh**.
+1. Download and open `CursorMask-x64.exe` or `CursorMask-arm64.exe` from [Releases](https://github.com/borma425/CursorMask/releases/latest), depending on your PC. Select **Gateways → Add gateway**, then choose **OpenAI**, **Anthropic**, **Google**, **Azure OpenAI**, or **AWS Bedrock**. Use **Auto-detect** for another compatible gateway. Enter a name, your provider's URL, and your own key. Select **Save & refresh**.
 2. If the app opens **Advanced settings**, choose **Responses** or **Chat Completions** as specified by your provider, then select **Save & refresh** again. For Azure OpenAI, enter the v1 resource URL and the deployment name. For AWS Bedrock, use a Mantle URL and a Bedrock API key. [Azure OpenAI v1](https://learn.microsoft.com/en-us/azure/foundry/openai/api-version-lifecycle) · [Bedrock Mantle](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-chat-completions.html)
 3. To configure a provider through the Cursor++ sidebar, use its fetch-models control and choose a chat model by its exact API model ID. Enter a display name and set the context and output limits using the provider's documentation.
 4. In Cursor++, click **Enable BYOK**. Open a new chat and choose a model. The chat test below verifies that the key works for model requests and that the selected API type is correct.
@@ -112,7 +112,7 @@ Use the attached Windows Installation Guide to install and verify Cursor++ on my
 2. If Cursor++ appears to be installed, open that copy, check its panel, and proceed to steps 5 and 6 to verify the existing setup. Reuse a working version, even if it differs from the example version. Diagnose incomplete files, existing patches, or a configuration problem before downloading or reinstalling anything. Install Cursor only if it is missing. Run the Node.js and npx.cmd version checks when the installer is needed. Install Node.js with npm only if no usable installation is available. Close Cursor normally after any open work has been saved before patching it.
 3. Run npx.cmd "@cometix/ccursor@0.0.17" check. Read the actual output and verify the Cursor directory. The install step requires the message All patch targets matchable. If it fails, report the exact Cursor version and failing check and look up a compatible fix before continuing.
 4. After the check passes, run npx.cmd "@cometix/ccursor@0.0.17" install and then npx.cmd "@cometix/ccursor@0.0.17" status. Read the status and reopen Cursor after installation. If a sign-in or Windows permission dialog needs my input, bring it to my attention and continue after I complete it.
-5. Reuse a working provider and model that I want to keep. If a new provider is needed, use **Gateways → Add gateway** in Cursor++ Setup or use the Cursor++ sidebar. I will enter the URL and my own API key. Use the provider's documentation if the model catalog needs a manual API type. Keep keys out of chat, commands, logs, and the report. Never read or copy an existing API key or another user's editor profile.
+5. Reuse a working provider and model that I want to keep. If a new provider is needed, use **Gateways → Add gateway** in CursorMask or use the Cursor++ sidebar. I will enter the URL and my own API key. Use the provider's documentation if the model catalog needs a manual API type. Keep keys out of chat, commands, logs, and the report. Never read or copy an existing API key or another user's editor profile.
 6. Once the provider is ready, enable BYOK if needed, run the local health check, and send the short chat test. Use the guide's troubleshooting steps if a check fails. If you have desktop access, test Agent, Plan and Build, Ask, Debug, and Multitask in the temporary test folder. Keep the tests outside my real projects.
 7. Report what you reused or installed, the versions, the checks and tests you actually observed, and any blocker that remains. If you lack terminal or desktop access, give me the exact next command or click I need. Verify chat separately from installer status.
 ```
@@ -169,7 +169,7 @@ foreach ($root in ($cursorRoots | Select-Object -Unique)) {
 | The model list is empty or requests return `401` | Fetch the model list again. Verify the Base URL, key, exact model ID, and model toggle in the Cursor++ panel. |
 | A short chat keeps summarizing its context | Check that the model has a positive **Context Token Limit**. A missing value caused repeated summarization in the Linux Debug test. A local budget of `64000` resolved it for the tested model. |
 
-## Update Cursor++ Setup
+## Update CursorMask
 
 Open **Setup** and choose **Check for updates**. If a new version is available, choose **Install update**. The app verifies the download, replaces its executable and restarts. Keep the app in a folder where you can write files, such as Documents.
 

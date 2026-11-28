@@ -51,7 +51,7 @@ func startSetupWindow(url string) (<-chan error, func(), error) {
 	}
 
 	if err := openDefaultBrowser(url); err != nil {
-		return nil, nil, fmt.Errorf("could not open a desktop browser for Cursor++ Setup: %w", err)
+		return nil, nil, fmt.Errorf("could not open a desktop browser for CursorMask: %w", err)
 	}
 	return nil, func() {}, nil
 }
@@ -67,7 +67,7 @@ func openDefaultBrowser(url string) error {
 
 func reportLaunchError(message string) {
 	text, _ := syscall.UTF16PtrFromString(message)
-	title, _ := syscall.UTF16PtrFromString("Cursor++ Setup")
+	title, _ := syscall.UTF16PtrFromString("CursorMask")
 	syscall.NewLazyDLL("user32.dll").NewProc("MessageBoxW").Call(
 		0, uintptr(unsafe.Pointer(text)), uintptr(unsafe.Pointer(title)), 0x10)
 }
@@ -93,7 +93,7 @@ try {
 catch {
     if ([IO.File]::Exists($backup)) { $keepBackup = $true }
     Add-Type -AssemblyName System.Windows.Forms
-    [Windows.Forms.MessageBox]::Show($_.Exception.Message, 'Cursor++ Setup') | Out-Null
+    [Windows.Forms.MessageBox]::Show($_.Exception.Message, 'CursorMask') | Out-Null
 }
 finally {
     if (-not $keepBackup) { Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue }

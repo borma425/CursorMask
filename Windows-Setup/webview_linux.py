@@ -8,12 +8,12 @@ try:
     gi.require_version("WebKit", "6.0")
     from gi.repository import Gdk, Gio, Gtk, WebKit
 except (ImportError, ValueError) as error:
-    sys.exit(f"Cursor++ Setup requires Python GObject, GTK 4, and WebKitGTK 6.0: {error}")
+    sys.exit(f"CursorMask requires Python GObject, GTK 4, and WebKitGTK 6.0: {error}")
 
 
 def activate(app):
     Gtk.Settings.get_default().set_property("gtk-application-prefer-dark-theme", True)
-    window = Gtk.ApplicationWindow(application=app, title="Cursor++ Setup")
+    window = Gtk.ApplicationWindow(application=app, title="CursorMask")
     window.set_default_size(1210, 765)
 
     view = WebKit.WebView(network_session=WebKit.NetworkSession.new_ephemeral())
@@ -33,8 +33,8 @@ def activate(app):
         return False
 
     def load_failed(_view, _event, _uri, error):
-        print(f"Cursor++ Setup web view: {error.domain} ({error.code})", file=sys.stderr)
-        label = Gtk.Label(label="Could not load the local setup. Close this window and open Cursor++ Setup again.")
+        print(f"CursorMask web view: {error.domain} ({error.code})", file=sys.stderr)
+        label = Gtk.Label(label="Could not load the local setup. Close this window and open CursorMask again.")
         label.set_wrap(True)
         label.set_margin_start(24)
         label.set_margin_end(24)
@@ -49,6 +49,6 @@ def activate(app):
 
 
 setup_url = sys.stdin.readline().strip()
-application = Gtk.Application(application_id="dev.ccursor.Setup", flags=Gio.ApplicationFlags.NON_UNIQUE)
+application = Gtk.Application(application_id="com.borminto.CursorMask", flags=Gio.ApplicationFlags.NON_UNIQUE)
 application.connect("activate", activate)
 sys.exit(application.run([]))

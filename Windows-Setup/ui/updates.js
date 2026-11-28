@@ -28,7 +28,7 @@ async function checkForUpdates(manual) {
     if (updateAvailable) {
       showUpdateStatus(`Version ${updateAvailable} available`, 'ready');
     } else if (manual) {
-      showUpdateStatus(update.configured ? 'Cursor++ Setup is up to date.' : 'This build has no update channel.', update.configured ? '' : 'error');
+      showUpdateStatus(update.configured ? 'CursorMask is up to date.' : 'This build has no update channel.', update.configured ? '' : 'error');
     }
   } catch (error) {
     if (manual) showUpdateStatus(error.message, 'error');
@@ -55,7 +55,7 @@ async function installUpdate() {
       body: JSON.stringify({version: updateAvailable}),
     });
     if (!response.ok) throw new Error((await response.text()).trim());
-    showUpdateStatus('Restarting Cursor++ Setup…', 'ready');
+    showUpdateStatus('Restarting CursorMask…', 'ready');
   } catch (error) {
     showUpdateStatus(error.message, 'error');
     updateAvailable = '';

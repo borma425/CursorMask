@@ -15,7 +15,7 @@ var linuxWebView string
 func startSetupWindow(url string) (<-chan error, func(), error) {
 	python := "/usr/bin/python3"
 	if !isFile(python) {
-		return nil, nil, fmt.Errorf("Cursor++ Setup requires the system Python 3, GTK 4, and WebKitGTK 6.0")
+		return nil, nil, fmt.Errorf("CursorMask requires the system Python 3, GTK 4, and WebKitGTK 6.0")
 	}
 	command := exec.Command(python, "-I", "-c", linuxWebView)
 	command.Stdin = strings.NewReader(url + "\n")
